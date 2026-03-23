@@ -1,0 +1,1 @@
+target_stm32h743xi(WFG120 HSE_MHZ 8 SKIP_RELEASES)

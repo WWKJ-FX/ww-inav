@@ -42,6 +42,7 @@ typedef enum {
     GYRO_BMI088,
     GYRO_ICM42605,
     GYRO_BMI270,
+    GYRO_QMI8658A,
     GYRO_LSM6DXX,
     GYRO_FAKE
    

@@ -46,6 +46,7 @@
 #include "drivers/accgyro/accgyro_icm20689.h"
 #include "drivers/accgyro/accgyro_icm42605.h"
 #include "drivers/accgyro/accgyro_lsm6dxx.h"
+#include "drivers/accgyro/accgyro_qmi8658a.h"
 #include "drivers/accgyro/accgyro_fake.h"
 #include "drivers/sensor.h"
 
@@ -227,6 +228,19 @@ static bool accDetect(accDev_t *dev, accelerationSensor_e accHardwareToUse)
     case ACC_BMI270:
         if (bmi270AccDetect(dev)) {
             accHardware = ACC_BMI270;
+            break;
+        }
+        /* If we are asked for a specific sensor - break out, otherwise - fall through and continue */
+        if (accHardwareToUse != ACC_AUTODETECT) {
+            break;
+        }
+        FALLTHROUGH;
+#endif
+
+#ifdef USE_IMU_QMI8658A
+    case ACC_QMI8658A:
+        if (qmi8658aAccDetect(dev)) {
+            accHardware = ACC_QMI8658A;
             break;
         }
         /* If we are asked for a specific sensor - break out, otherwise - fall through and continue */

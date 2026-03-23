@@ -48,6 +48,7 @@
 #include "drivers/accgyro/accgyro_icm20689.h"
 #include "drivers/accgyro/accgyro_icm42605.h"
 #include "drivers/accgyro/accgyro_lsm6dxx.h"
+#include "drivers/accgyro/accgyro_qmi8658a.h"
 #include "drivers/accgyro/accgyro_fake.h"
 #include "drivers/io.h"
 
@@ -214,6 +215,15 @@ STATIC_UNIT_TESTED gyroSensor_e gyroDetect(gyroDev_t *dev, gyroSensor_e gyroHard
     case GYRO_BMI270:
         if (bmi270GyroDetect(dev)) {
             gyroHardware = GYRO_BMI270;
+            break;
+        }
+        FALLTHROUGH;
+#endif
+
+#ifdef USE_IMU_QMI8658A
+    case GYRO_QMI8658A:
+        if (qmi8658aGyroDetect(dev)) {
+            gyroHardware = GYRO_QMI8658A;
             break;
         }
         FALLTHROUGH;
