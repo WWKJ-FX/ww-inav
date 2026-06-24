@@ -48,7 +48,8 @@
 
 #define USE_IMU_ICM42605
 #define USE_IMU_BMI270
-#define USE_IMU_QMI8658A
+#define USE_IMU_W688
+#define USE_IMU_W689
 
 #define IMU_1_SPI_BUS           BUS_SPI1
 #define IMU_1_CS_PIN            PA4

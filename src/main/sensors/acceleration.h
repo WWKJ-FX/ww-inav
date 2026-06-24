@@ -44,6 +44,8 @@ typedef enum {
     ACC_ICM42605,
     ACC_BMI270,
     ACC_QMI8658A,
+    ACC_W688,
+    ACC_W689,
     ACC_LSM6DXX,
     ACC_FAKE,
     ACC_MAX = ACC_FAKE
