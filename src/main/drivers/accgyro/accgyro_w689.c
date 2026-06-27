@@ -17,6 +17,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <string.h>
 
 #include "platform.h"
 
@@ -281,8 +282,6 @@ static bool w689ReadBurstToScratchpad(busDevice_t *busDev)
     ctx->accCacheValid = false;
     ctx->lastReadStatus = false;
 
-    w689SelectSegment(busDev, W689_SEG_MAIN);
-
     if (!busRead(busDev, W689_REG_DATA_STAT, &status)) {
         return false;
     }
@@ -295,7 +294,12 @@ static bool w689ReadBurstToScratchpad(busDevice_t *busDev)
         return false;
     }
 
-    ctx->lastReadStatus = busReadBuf(busDev, W689_REG_ACC_XH, ctx->accRaw, W689_IMU_BURST_LENGTH);
+    uint8_t frame[W689_IMU_BURST_LENGTH];
+    ctx->lastReadStatus = busReadBuf(busDev, W689_REG_ACC_XH, frame, sizeof(frame));
+    if (ctx->lastReadStatus) {
+        memcpy(ctx->accRaw, &frame[0], sizeof(ctx->accRaw));
+        memcpy(ctx->gyroRaw, &frame[6], sizeof(ctx->gyroRaw));
+    }
     ctx->accCacheValid = ctx->lastReadStatus;
 
     return ctx->lastReadStatus;

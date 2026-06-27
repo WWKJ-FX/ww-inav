@@ -321,7 +321,7 @@ groups:
         description: "On multi-gyro targets, allows to choose which gyro to use. 0 = first gyro, 1 = second gyro"
         condition: USE_DUAL_GYRO
         min: 0
-        max: 2
+        max: 1
         default_value: 0
       - name: setpoint_kalman_enabled
         description: "Enable Kalman filter on the gyro data"
