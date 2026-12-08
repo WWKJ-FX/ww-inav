@@ -63,6 +63,10 @@
 
 mag_t mag;                   // mag access functions
 
+__attribute__((weak)) void targetAdjustMagAlignment(void)
+{
+}
+
 #ifdef USE_MAG
 
 PG_REGISTER_WITH_RESET_TEMPLATE(compassConfig_t, compassConfig, PG_COMPASS_CONFIG, 6);
@@ -314,6 +318,10 @@ bool compassInit(void)
     if (!compassDetect(&mag.dev, compassConfig()->mag_hardware)) {
         return false;
     }
+
+    /* Allow the target to pick the alignment matching the detected hardware revision */
+    targetAdjustMagAlignment();
+
     // initialize and calibration. turn on led during mag calibration (calibration routine blinks it)
     LED1_ON;
     const bool ret = mag.dev.init(&mag.dev);

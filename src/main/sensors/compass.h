@@ -55,6 +55,14 @@ typedef struct mag_s {
 
 extern mag_t mag;
 
+/*
+ * Optional target hook, called once the magnetometer has been detected.
+ * Targets that host more than one hardware revision can use it to override
+ * the configured on-board compass alignment according to the detected
+ * board/sensor revision. Default implementation is a no-op.
+ */
+void targetAdjustMagAlignment(void);
+
 #ifdef USE_MAG
 
 typedef struct compassConfig_s {
