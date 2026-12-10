@@ -31,7 +31,7 @@
 void targetConfiguration(void)
 {
     mixerConfigMutable()->platformType = PLATFORM_AIRPLANE;
-    compassConfigMutable()->mag_align = CW180_DEG;
+    compassConfigMutable()->mag_align = CW90_DEG_FLIP;
 
     serialConfigMutable()->portConfigs[findSerialPortIndexByIdentifier(SERIAL_PORT_USART3)].functionMask = FUNCTION_GPS;
     serialConfigMutable()->portConfigs[findSerialPortIndexByIdentifier(SERIAL_PORT_USART6)].functionMask = FUNCTION_RX_SERIAL;
@@ -41,15 +41,15 @@ void targetConfiguration(void)
 }
 
 /*
- * The QMC5883P mounting on WFG120 requires one additional 90 degree step
- * relative to WFG100. Keep the legacy QMC5883L orientation unchanged.
+ * Use the requested flipped CW90 orientation for QMC5883P. Keep the legacy
+ * QMC5883L orientation unchanged.
  */
 void targetAdjustMagAlignment(void)
 {
     if (detectedSensors[SENSOR_INDEX_MAG] == MAG_QMC5883) {
         compassConfigMutable()->mag_align = CW270_DEG;
     } else {
-        compassConfigMutable()->mag_align = CW180_DEG;
+        compassConfigMutable()->mag_align = CW90_DEG_FLIP;
     }
 }
 
