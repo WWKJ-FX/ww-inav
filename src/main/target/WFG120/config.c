@@ -26,6 +26,7 @@
 #include "io/piniobox.h"
 #include "io/serial.h"
 #include "sensors/compass.h"
+#include "sensors/sensors.h"
 
 void targetConfiguration(void)
 {
@@ -37,6 +38,18 @@ void targetConfiguration(void)
 
     pinioBoxConfigMutable()->permanentId[0] = BOX_PERMANENT_ID_USER1;
     pinioBoxConfigMutable()->permanentId[1] = BOX_PERMANENT_ID_USER2;
+}
+
+/*
+ * WFG120 mounts the QMC5883P in the same orientation as WFG100, while the
+ * legacy QMC5883L orientation remains CW270_DEG. Apply the QMC5883P alignment
+ * after detection so an existing saved config does not retain the old heading.
+ */
+void targetAdjustMagAlignment(void)
+{
+    if (detectedSensors[SENSOR_INDEX_MAG] == MAG_QMC5883P) {
+        compassConfigMutable()->mag_align = CW90_DEG;
+    }
 }
 
 /*
