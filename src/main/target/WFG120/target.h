@@ -64,6 +64,11 @@
 #define IMU_2_EXTI_PIN          PD10
 #define IMU_2_ALIGN             CW270_DEG
 
+#define IMU_1_ICM42670_ALIGN    CW0_DEG_FLIP
+#define IMU_2_ICM42670_ALIGN    CW0_DEG_FLIP
+#define IMU_1_W689_ALIGN        CW0_DEG_FLIP
+#define IMU_2_W689_ALIGN        CW0_DEG_FLIP
+
 #define USE_MAX7456
 #define MAX7456_SPI_BUS         BUS_SPI3
 #define MAX7456_CS_PIN          PD7
