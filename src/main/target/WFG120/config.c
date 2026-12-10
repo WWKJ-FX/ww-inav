@@ -20,20 +20,48 @@
 #include "platform.h"
 
 #include "config/config_master.h"
+#include "fc/config.h"
 #include "fc/fc_msp_box.h"
 #include "flight/mixer_profile.h"
 #include "io/piniobox.h"
 #include "io/serial.h"
 #include "sensors/compass.h"
+#include "sensors/sensors.h"
 
 void targetConfiguration(void)
 {
     mixerConfigMutable()->platformType = PLATFORM_AIRPLANE;
-    compassConfigMutable()->mag_align = CW270_DEG;
+    compassConfigMutable()->mag_align = CW90_DEG_FLIP;
 
     serialConfigMutable()->portConfigs[findSerialPortIndexByIdentifier(SERIAL_PORT_USART3)].functionMask = FUNCTION_GPS;
     serialConfigMutable()->portConfigs[findSerialPortIndexByIdentifier(SERIAL_PORT_USART6)].functionMask = FUNCTION_RX_SERIAL;
 
     pinioBoxConfigMutable()->permanentId[0] = BOX_PERMANENT_ID_USER1;
     pinioBoxConfigMutable()->permanentId[1] = BOX_PERMANENT_ID_USER2;
+}
+
+void targetAdjustMagAlignment(void)
+{
+    const uint8_t mag = detectedSensors[SENSOR_INDEX_MAG];
+
+    if (mag == MAG_IST8310) {
+        /* V2 revision: IST8310 compass */
+        compassConfigMutable()->mag_align = CW0_DEG_FLIP;
+    } else {
+        /* V3/V4 revisions: QMC5883P compass */
+        compassConfigMutable()->mag_align = CW90_DEG_FLIP;
+    }
+}
+
+/*
+ * Older WFG120 firmware did not include the QMC5883P driver. Autodetection
+ * therefore persisted MAG_NONE, which prevents a QMC5883P from being detected
+ * after upgrading. Restore autodetection when no compass hardware is selected
+ * so the onboard sensor can be found on the next boot.
+ */
+void validateAndFixTargetConfig(void)
+{
+    if (compassConfig()->mag_hardware == MAG_NONE) {
+        compassConfigMutable()->mag_hardware = MAG_AUTODETECT;
+    }
 }

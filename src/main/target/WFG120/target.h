@@ -49,6 +49,7 @@
 #define SPI3_MOSI_PIN           PD6
 
 #define USE_IMU_ICM42605
+#define USE_IMU_ICM42670
 #define USE_IMU_BMI270
 #define USE_IMU_W688
 #define USE_IMU_W689
@@ -62,6 +63,11 @@
 #define IMU_2_CS_PIN            PB12
 #define IMU_2_EXTI_PIN          PD10
 #define IMU_2_ALIGN             CW270_DEG
+
+#define IMU_1_ICM42670_ALIGN    CW180_DEG_FLIP
+#define IMU_2_ICM42670_ALIGN    CW180_DEG_FLIP
+#define IMU_1_W689_ALIGN        CW180_DEG_FLIP
+#define IMU_2_W689_ALIGN        CW180_DEG_FLIP
 
 #define USE_MAX7456
 #define MAX7456_SPI_BUS         BUS_SPI3
@@ -84,6 +90,7 @@
 #define USE_MAG
 #define MAG_I2C_BUS             BUS_I2C2
 #define USE_MAG_QMC5883
+#define USE_MAG_QMC5883P
 
 #define USE_VCP
 
