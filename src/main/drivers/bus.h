@@ -88,6 +88,7 @@ typedef enum {
     DEVHW_W688,
     DEVHW_W689,
     DEVHW_LSM6D,
+    DEVHW_ICM42670,
     /* Combined ACC/GYRO/MAG chips */
     DEVHW_MPU9250,
 

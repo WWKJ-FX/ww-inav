@@ -48,7 +48,8 @@ typedef enum {
     ACC_W689,
     ACC_LSM6DXX,
     ACC_FAKE,
-    ACC_MAX = ACC_FAKE
+    ACC_ICM42670,
+    ACC_MAX = ACC_ICM42670
 } accelerationSensor_e;
 
 typedef struct {
