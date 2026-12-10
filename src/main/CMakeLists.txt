@@ -87,6 +87,8 @@ main_sources(COMMON_SRC
     drivers/accgyro/accgyro_icm20689.h
     drivers/accgyro/accgyro_icm42605.c
     drivers/accgyro/accgyro_icm42605.h
+    drivers/accgyro/accgyro_icm42670.c
+    drivers/accgyro/accgyro_icm42670.h
     drivers/accgyro/accgyro_qmi8658a.c
     drivers/accgyro/accgyro_qmi8658a.h
     drivers/accgyro/accgyro_w688.c

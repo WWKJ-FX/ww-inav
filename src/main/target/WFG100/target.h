@@ -49,6 +49,7 @@
 #define SPI4_MOSI_PIN           PE14
 
 #define USE_IMU_ICM42605
+#define USE_IMU_ICM42670
 #define USE_IMU_BMI270
 #define USE_IMU_W688
 #define USE_IMU_W689

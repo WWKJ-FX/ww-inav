@@ -228,7 +228,7 @@ static const char *debugModeNames[DEBUG_COUNT] = {
 static const char *const gyroNames[] = {
     "NONE",     "AUTO",   "MPU6000",  "MPU6500", "MPU9250", "BMI160",
     "ICM20689", "BMI088", "ICM42605", "BMI270",  "QMI8658A", "W688",
-    "W689",     "LSM6DXX", "FAKE"};
+    "W689",     "LSM6DXX", "FAKE",     "ICM42670"};
 
 // sync this with sensors_e
 static const char * const sensorTypeNames[] = {

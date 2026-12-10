@@ -45,6 +45,7 @@
 #include "drivers/accgyro/accgyro_bmi270.h"
 #include "drivers/accgyro/accgyro_icm20689.h"
 #include "drivers/accgyro/accgyro_icm42605.h"
+#include "drivers/accgyro/accgyro_icm42670.h"
 #include "drivers/accgyro/accgyro_lsm6dxx.h"
 #include "drivers/accgyro/accgyro_qmi8658a.h"
 #include "drivers/accgyro/accgyro_w688.h"
@@ -217,6 +218,19 @@ static bool accDetect(accDev_t *dev, accelerationSensor_e accHardwareToUse)
     case ACC_ICM42605:
         if (icm42605AccDetect(dev)) {
             accHardware = ACC_ICM42605;
+            break;
+        }
+        /* If we are asked for a specific sensor - break out, otherwise - fall through and continue */
+        if (accHardwareToUse != ACC_AUTODETECT) {
+            break;
+        }
+        FALLTHROUGH;
+#endif
+
+#ifdef USE_IMU_ICM42670
+    case ACC_ICM42670:
+        if (icm42670AccDetect(dev)) {
+            accHardware = ACC_ICM42670;
             break;
         }
         /* If we are asked for a specific sensor - break out, otherwise - fall through and continue */
