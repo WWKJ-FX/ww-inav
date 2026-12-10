@@ -20,6 +20,7 @@
 #include "platform.h"
 
 #include "config/config_master.h"
+#include "fc/config.h"
 #include "fc/fc_msp_box.h"
 #include "flight/mixer_profile.h"
 #include "io/piniobox.h"
@@ -36,4 +37,17 @@ void targetConfiguration(void)
 
     pinioBoxConfigMutable()->permanentId[0] = BOX_PERMANENT_ID_USER1;
     pinioBoxConfigMutable()->permanentId[1] = BOX_PERMANENT_ID_USER2;
+}
+
+/*
+ * Older WFG120 firmware did not include the QMC5883P driver. Autodetection
+ * therefore persisted MAG_NONE, which prevents a QMC5883P from being detected
+ * after upgrading. Restore autodetection when no compass hardware is selected
+ * so the onboard sensor can be found on the next boot.
+ */
+void validateAndFixTargetConfig(void)
+{
+    if (compassConfig()->mag_hardware == MAG_NONE) {
+        compassConfigMutable()->mag_hardware = MAG_AUTODETECT;
+    }
 }
