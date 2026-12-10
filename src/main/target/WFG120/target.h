@@ -90,6 +90,7 @@
 #define USE_MAG
 #define MAG_I2C_BUS             BUS_I2C2
 #define USE_MAG_QMC5883
+#define USE_MAG_QMC5883P
 
 #define USE_VCP
 
