@@ -41,17 +41,14 @@ void targetConfiguration(void)
 }
 
 /*
- * WFG120 mounts the QMC5883P at a non-cardinal angle relative to WFG100.
- * Bench testing with CW90_DEG reported 310 degrees at an actual heading of
- * 60 degrees. A 160 degree external yaw replaces CW90 on-board alignment and
- * applies the resulting 110 degree heading correction after detection.
+ * WFG120 mounts the QMC5883P in the same orientation as WFG100, while the
+ * legacy QMC5883L orientation remains CW270_DEG. Apply the QMC5883P alignment
+ * after detection so an existing saved config does not retain the old heading.
  */
 void targetAdjustMagAlignment(void)
 {
     if (detectedSensors[SENSOR_INDEX_MAG] == MAG_QMC5883P) {
-        compassConfigMutable()->rollDeciDegrees = 0;
-        compassConfigMutable()->pitchDeciDegrees = 0;
-        compassConfigMutable()->yawDeciDegrees = 1600;
+        compassConfigMutable()->mag_align = CW90_DEG;
     }
 }
 
