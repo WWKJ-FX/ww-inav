@@ -31,7 +31,7 @@
 void targetConfiguration(void)
 {
     mixerConfigMutable()->platformType = PLATFORM_AIRPLANE;
-    compassConfigMutable()->mag_align = CW270_DEG;
+    compassConfigMutable()->mag_align = CW90_DEG;
 
     serialConfigMutable()->portConfigs[findSerialPortIndexByIdentifier(SERIAL_PORT_USART3)].functionMask = FUNCTION_GPS;
     serialConfigMutable()->portConfigs[findSerialPortIndexByIdentifier(SERIAL_PORT_USART6)].functionMask = FUNCTION_RX_SERIAL;
@@ -41,13 +41,14 @@ void targetConfiguration(void)
 }
 
 /*
- * WFG120 mounts the QMC5883P in the same orientation as WFG100, while the
- * legacy QMC5883L orientation remains CW270_DEG. Apply the QMC5883P alignment
- * after detection so an existing saved config does not retain the old heading.
+ * Match WFG100's QMC5883P orientation after detection. Keep the legacy
+ * QMC5883L orientation for boards using the older compass.
  */
 void targetAdjustMagAlignment(void)
 {
-    if (detectedSensors[SENSOR_INDEX_MAG] == MAG_QMC5883P) {
+    if (detectedSensors[SENSOR_INDEX_MAG] == MAG_QMC5883) {
+        compassConfigMutable()->mag_align = CW270_DEG;
+    } else {
         compassConfigMutable()->mag_align = CW90_DEG;
     }
 }
