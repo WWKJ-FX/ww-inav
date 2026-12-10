@@ -40,15 +40,15 @@ void targetConfiguration(void)
     pinioBoxConfigMutable()->permanentId[1] = BOX_PERMANENT_ID_USER2;
 }
 
-/*
- * Use the requested flipped CW90 orientation for QMC5883P. Keep the legacy
- * QMC5883L orientation unchanged.
- */
 void targetAdjustMagAlignment(void)
 {
-    if (detectedSensors[SENSOR_INDEX_MAG] == MAG_QMC5883) {
-        compassConfigMutable()->mag_align = CW270_DEG;
+    const uint8_t mag = detectedSensors[SENSOR_INDEX_MAG];
+
+    if (mag == MAG_IST8310) {
+        /* V2 revision: IST8310 compass */
+        compassConfigMutable()->mag_align = CW0_DEG_FLIP;
     } else {
+        /* V3/V4 revisions: QMC5883P compass */
         compassConfigMutable()->mag_align = CW90_DEG_FLIP;
     }
 }
